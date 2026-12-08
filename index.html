@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Campus Event Management System</title>
+  <!-- Bootstrap 5 is saved in the project folder, so the demo works without internet -->
+  <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h1 class="h3 mb-1">Smart Campus Event Management</h1>
+        <p class="mb-0">Register students, track seats and manage the waiting list</p>
+      </div>
+      <div class="d-flex gap-2">
+        <button id="sampleBtn" type="button" class="btn btn-accent">Load sample data</button>
+        <button id="resetBtn" type="button" class="btn btn-outline-light">Clear all</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Success and error messages appear here -->
+  <div id="messageArea" class="message-area" role="status" aria-live="polite"></div>
+
+  <main class="container py-4">
+
+    <!-- Events -->
+    <section class="mb-4">
+      <h2 class="h5">Available events</h2>
+      <div id="eventCards" class="row g-3"></div>
+    </section>
+
+    <div class="row g-4">
+
+      <!-- Registration form -->
+      <section class="col-lg-4">
+        <div class="panel">
+          <h2 class="h5">Register a student</h2>
+          <form id="registerForm" novalidate>
+            <div class="mb-3">
+              <label for="studentId" class="form-label">Student ID</label>
+              <input id="studentId" class="form-control" inputmode="numeric" placeholder="101" autocomplete="off">
+              <div class="invalid-feedback">Use numbers only, 3 to 10 digits.</div>
+            </div>
+            <div class="mb-3">
+              <label for="studentName" class="form-label">Name</label>
+              <input id="studentName" class="form-control" placeholder="Rahul" autocomplete="off">
+              <div class="invalid-feedback">Use letters and spaces only, at least 2 letters.</div>
+            </div>
+            <div class="mb-3">
+              <label for="department" class="form-label">Department</label>
+              <select id="department" class="form-select"></select>
+              <div class="invalid-feedback">Choose a department.</div>
+            </div>
+            <div class="mb-3">
+              <label for="eventId" class="form-label">Event</label>
+              <select id="eventId" class="form-select"></select>
+              <div class="invalid-feedback">Choose an event.</div>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input id="email" type="email" class="form-control" placeholder="rahul@college.edu" autocomplete="off">
+              <div class="invalid-feedback">Enter a valid email, like name@college.edu.</div>
+            </div>
+            <button type="submit" class="btn btn-main w-100">Register</button>
+          </form>
+
+          <hr>
+
+          <!-- Surprise change: department-wise limit -->
+          <label for="deptLimit" class="form-label">Department limit per event</label>
+          <input id="deptLimit" type="number" min="0" step="1" class="form-control">
+          <div class="form-text">Most students one department can register for one event. 0 means no limit.</div>
+        </div>
+      </section>
+
+      <!-- Dashboard, filters and registrations -->
+      <section class="col-lg-8">
+        <div id="summaryCards" class="row g-3 mb-4"></div>
+
+        <div class="panel mb-4">
+          <h2 class="h5" id="tableTitle">All registrations</h2>
+          <div class="row g-2 mb-3">
+            <div class="col-md-4">
+              <label for="searchId" class="form-label">Search Student ID</label>
+              <input id="searchId" type="search" class="form-control" placeholder="Type an ID">
+            </div>
+            <div class="col-6 col-md-4">
+              <label for="filterEvent" class="form-label">Event</label>
+              <select id="filterEvent" class="form-select"></select>
+            </div>
+            <div class="col-6 col-md-4">
+              <label for="filterDept" class="form-label">Department</label>
+              <select id="filterDept" class="form-select"></select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr><th>ID</th><th>Student</th><th class="d-none d-md-table-cell">Dept</th><th class="d-none d-md-table-cell">Event</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="registrationRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="h5">Event-wise statistics</h2>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr><th>Event</th><th>Seats</th><th>Confirmed</th><th>Waiting</th><th class="d-none d-md-table-cell">Cancelled</th><th class="d-none d-md-table-cell">Filled</th></tr>
+              </thead>
+              <tbody id="statsRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

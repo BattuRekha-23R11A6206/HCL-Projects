@@ -1,0 +1,166 @@
+/* Colours used everywhere */
+:root {
+  --ink: #17324d;
+  --accent: #f4b942;
+  --page: #eef2f5;
+  --line: #d5dde4;
+  --confirmed: #1c7c54;
+  --waiting: #9a5b00;
+  --cancelled: #5f6b76;
+}
+
+body {
+  background: var(--page);
+  color: #1f2a35;
+}
+
+h2.h5,
+h3.h6 {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.site-header {
+  background: var(--ink);
+  color: #fff;
+  padding: 1.25rem 0;
+}
+
+.site-header h1 {
+  font-weight: 700;
+}
+
+/* White boxes */
+.panel,
+.event-card,
+.summary-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.summary-card {
+  height: 100%;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Buttons */
+.btn-main {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-main:hover {
+  background: #0f2438;
+  color: #fff;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #1f2a35;
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  background: #e5a82c;
+  color: #1f2a35;
+}
+
+/* Event cards: one box per seat */
+.event-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.seats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seat {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px 8px 4px 4px;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.seat.taken {
+  background: var(--confirmed);
+  border-color: var(--confirmed);
+  color: #fff;
+}
+
+.seat.waiting {
+  border: 2px dashed var(--waiting);
+  color: var(--waiting);
+}
+
+/* Dashboard numbers */
+.summary-card strong {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+/* Status labels */
+.status {
+  font-weight: 600;
+}
+
+.status-confirmed { color: var(--confirmed); }
+.status-waiting   { color: var(--waiting); }
+.status-cancelled { color: var(--cancelled); }
+
+.progress {
+  min-width: 90px;
+  height: 10px;
+}
+
+.progress-bar {
+  background: var(--confirmed);
+}
+
+/* Phones: smaller boxes so the tables fit */
+@media (max-width: 575px) {
+  .panel,
+  .summary-card {
+    padding: 0.85rem;
+  }
+
+  .summary-card,
+  .table {
+    font-size: 0.85rem;
+  }
+
+  .table > :not(caption) > * > * {
+    padding: 0.5rem 0.3rem;
+  }
+}
+
+/* Messages stay visible at the top while scrolling */
+.message-area {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.message-area .alert {
+  border-radius: 0;
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+}
